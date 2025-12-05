@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Expense Tracker</title>
+</head>
+<body>
+    <h2>Expense Tracker</h2>
+    <input id="name" type="text" placeholder="Expense name">
+    <input id="amt" type="number" placeholder="Amount" step="0.01">
+    <button onclick="add()">Add Expense</button>
+
+    <h3>Expenses:</h3>
+    <ul id="list"></ul>
+    <h3>Total: ₹ <span id="total">0.00 </span></h3>
+    <script>
+        let total=0;
+        function add(){
+            const n= document.getElementById("name").value;
+            const a =parseFloat(document.getElementById("amt").value);
+            if(!n || isNaN(a)){
+                alert("Enter valid name and amount");
+                return;
+            }
+            const li= document.createElement("li");
+            li.innerText= n+ "- ₹" + a.toFixed(2);
+            document.getElementById("list").append(li);
+            total+=a;
+            document.getElementById("total").innerText=total.toFixed(2);
+
+            document.getElementById("name").value="";
+            document.getElementById("amt").value="";
+
+        }
+
+    </script>
+</body>
+</html>
